@@ -1,0 +1,164 @@
+[
+  {
+    "user": "6a16754ad325bd941d070568",
+    "orderItems": [
+      {
+        "product": "6a1680945022afec51689ebb",
+        "name": "Rose Bouquet",
+        "image": "https://images.unsplash.com/photo-1563241527-3004b7be0ffd",
+        "price": 199,
+        "quantity": 2
+      }
+    ],
+    "shippingAddress": {
+      "street": "21 Jump Street",
+      "city": "Los Angeles",
+      "state": "California",
+      "zipCode": "90001",
+      "country": "USA"
+    },
+    "paymentMethod": "COD",
+    "paymentStatus": "paid",
+    "itemsPrice": 398,
+    "shippingPrice": 20,
+    "taxPrice": 18,
+    "totalPrice": 436,
+    "orderStatus": "delivered",
+    "notes": "Call before delivery"
+  },
+  {
+    "user": "6a16754ad325bd941d070569",
+    "orderItems": [
+      {
+        "product": "6a1680945022afec51689ebc",
+        "name": "Tulip Basket",
+        "image": "https://images.unsplash.com/photo-1520763185298-1b434c919102",
+        "price": 249,
+        "quantity": 1
+      }
+    ],
+    "shippingAddress": {
+      "street": "45 King Road",
+      "city": "Toronto",
+      "state": "Ontario",
+      "zipCode": "M5V 2T6",
+      "country": "Canada"
+    },
+    "paymentMethod": "Card",
+    "paymentStatus": "paid",
+    "itemsPrice": 249,
+    "shippingPrice": 15,
+    "taxPrice": 12,
+    "totalPrice": 276,
+    "orderStatus": "shipped",
+    "notes": "Leave at front desk"
+  },
+  {
+    "user": "6a16754ad325bd941d070570",
+    "orderItems": [
+      {
+        "product": "6a1680945022afec51689ebd",
+        "name": "Sunflower Vase",
+        "image": "https://images.unsplash.com/photo-1470509037663-253afd7f0f51",
+        "price": 320,
+        "quantity": 3
+      }
+    ],
+    "shippingAddress": {
+      "street": "78 Palm Avenue",
+      "city": "Miami",
+      "state": "Florida",
+      "zipCode": "33101",
+      "country": "USA"
+    },
+    "paymentMethod": "UPI",
+    "paymentStatus": "pending",
+    "itemsPrice": 960,
+    "shippingPrice": 25,
+    "taxPrice": 40,
+    "totalPrice": 1025,
+    "orderStatus": "processing",
+    "notes": "Deliver after 5 PM"
+  },
+  {
+    "user": "6a16754ad325bd941d070571",
+    "orderItems": [
+      {
+        "product": "6a1680945022afec51689ebe",
+        "name": "Orchid Pot",
+        "image": "https://images.unsplash.com/photo-1468327768560-75b778cbb551",
+        "price": 450,
+        "quantity": 1
+      }
+    ],
+    "shippingAddress": {
+      "street": "99 Lake View",
+      "city": "Chicago",
+      "state": "Illinois",
+      "zipCode": "60007",
+      "country": "USA"
+    },
+    "paymentMethod": "PayPal",
+    "paymentStatus": "paid",
+    "itemsPrice": 450,
+    "shippingPrice": 30,
+    "taxPrice": 22,
+    "totalPrice": 502,
+    "orderStatus": "delivered",
+    "notes": "Fragile item"
+  },
+  {
+    "user": "6a16754ad325bd941d070572",
+    "orderItems": [
+      {
+        "product": "6a1680945022afec51689ebf",
+        "name": "Mixed Flower Basket",
+        "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946",
+        "price": 599,
+        "quantity": 2
+      }
+    ],
+    "shippingAddress": {
+      "street": "12 Oxford Street",
+      "city": "London",
+      "state": "England",
+      "zipCode": "SW1A 1AA",
+      "country": "UK"
+    },
+    "paymentMethod": "Card",
+    "paymentStatus": "paid",
+    "itemsPrice": 1198,
+    "shippingPrice": 40,
+    "taxPrice": 55,
+    "totalPrice": 1293,
+    "orderStatus": "out_for_delivery",
+    "notes": "Ring the bell twice"
+  },
+  {
+    "user": "6a16754ad325bd941d070573",
+    "orderItems": [
+      {
+        "product": "6a1680945022afec51689ec0",
+        "name": "Lavender Bouquet",
+        "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6",
+        "price": 180,
+        "quantity": 5
+      }
+    ],
+    "shippingAddress": {
+      "street": "77 Garden Street",
+      "city": "Sydney",
+      "state": "NSW",
+      "zipCode": "2000",
+      "country": "Australia"
+    },
+    "paymentMethod": "COD",
+    "paymentStatus": "pending",
+    "itemsPrice": 900,
+    "shippingPrice": 35,
+    "taxPrice": 45,
+    "totalPrice": 980,
+    "orderStatus": "pending",
+    "notes": "Weekend delivery preferred"
+  }
+]
