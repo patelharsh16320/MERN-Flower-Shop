@@ -8,7 +8,7 @@ cd ..
 
 echo ""
 echo "📦 Installing client dependencies..."
-cd client && npm install
+cd client && npm install && npm i bun
 cd ..
 
 echo ""
@@ -16,7 +16,8 @@ echo "✅ Setup complete!"
 echo ""
 echo "To run the app:"
 echo "  Terminal 1: cd server && npm run dev"
-echo "  Terminal 2: cd client && npm start"
+echo "  Terminal 2: cd client && npm start" or
+echo "  Terminal 2: cd client && bun start"
 echo ""
 echo "Demo accounts (after seeding):"
 echo "  Admin: admin@flowershop.com / admin123"

@@ -1,0 +1,292 @@
+[
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec0"
+    },
+    "name": "Lavender Dream Bouquet",
+    "description": "Soft lavender roses and white daisies wrapped in premium pastel paper.",
+    "price": 599,
+    "discountPrice": 529,
+    "category": "Lavender",
+    "images": [
+      "https://images.unsplash.com/photo-1496062031456-07b8f162a322?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1468327768560-75b778cbb551?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 40,
+    "rating": 4.4,
+    "numReviews": 15,
+    "tags": ["lavender", "premium", "gift"],
+    "color": "Lavender",
+    "occasion": "Anniversary",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T08:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T08:05:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec1"
+    },
+    "name": "Golden Marigold Basket",
+    "description": "Traditional marigold flower basket ideal for festive celebrations and pooja.",
+    "price": 299,
+    "discountPrice": 249,
+    "category": "Marigold",
+    "images": [
+      "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1455656678494-4d1b5f3e7ad1?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 75,
+    "rating": 4.3,
+    "numReviews": 11,
+    "tags": ["marigold", "festival", "pooja"],
+    "color": "Orange",
+    "occasion": "Festival",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T08:10:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T08:15:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec2"
+    },
+    "name": "Blue Orchid Vase",
+    "description": "Rare blue orchid arrangement in a modern glass vase for elegant gifting.",
+    "price": 1199,
+    "discountPrice": 999,
+    "category": "Orchid",
+    "images": [
+      "https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 18,
+    "rating": 4.9,
+    "numReviews": 37,
+    "tags": ["orchid", "luxury", "vase"],
+    "color": "Blue",
+    "occasion": "Corporate",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T08:20:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T08:25:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec3"
+    },
+    "name": "Peach Carnation Bunch",
+    "description": "Fresh peach carnations arranged beautifully for special moments.",
+    "price": 449,
+    "discountPrice": 399,
+    "category": "Carnation",
+    "images": [
+      "https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 60,
+    "rating": 4.2,
+    "numReviews": 9,
+    "tags": ["carnation", "fresh", "gift"],
+    "color": "Peach",
+    "occasion": "Birthday",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T08:30:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T08:35:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec4"
+    },
+    "name": "Mixed Spring Bouquet",
+    "description": "Colorful spring flowers bouquet with tulips, daisies, and lilies.",
+    "price": 799,
+    "discountPrice": 699,
+    "category": "Mixed Flowers",
+    "images": [
+      "https://images.unsplash.com/photo-1455656678494-4d1b5f3e7ad1?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1468327768560-75b778cbb551?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 35,
+    "rating": 4.8,
+    "numReviews": 28,
+    "tags": ["mixed", "spring", "bouquet"],
+    "color": "Multi-color",
+    "occasion": "Celebration",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T08:40:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T08:45:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec5"
+    },
+    "name": "White Daisy Jar",
+    "description": "Cute mason jar filled with fresh white daisies for home decor.",
+    "price": 349,
+    "discountPrice": 299,
+    "category": "Daisy",
+    "images": [
+      "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1508747703725-719777637510?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 50,
+    "rating": 4.1,
+    "numReviews": 13,
+    "tags": ["daisy", "jar", "decor"],
+    "color": "White",
+    "occasion": "Home Decor",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T08:50:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T08:55:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec6"
+    },
+    "name": "Red Velvet Rose Box",
+    "description": "Luxury red velvet box packed with handpicked premium roses.",
+    "price": 1499,
+    "discountPrice": 1299,
+    "category": "Rose",
+    "images": [
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1564640227760-db286729bf83?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 22,
+    "rating": 5,
+    "numReviews": 45,
+    "tags": ["rose", "luxury", "box"],
+    "color": "Red",
+    "occasion": "Valentine",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T09:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T09:05:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec7"
+    },
+    "name": "Purple Tulip Basket",
+    "description": "Elegant purple tulips in a handcrafted wicker basket.",
+    "price": 699,
+    "discountPrice": 599,
+    "category": "Tulip",
+    "images": [
+      "https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1496062031456-07b8f162a322?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 28,
+    "rating": 4.6,
+    "numReviews": 19,
+    "tags": ["tulip", "basket", "premium"],
+    "color": "Purple",
+    "occasion": "Wedding",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T09:10:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T09:15:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec8"
+    },
+    "name": "Yellow Gerbera Bouquet",
+    "description": "Bright yellow gerberas wrapped with freshness and elegance.",
+    "price": 399,
+    "discountPrice": 349,
+    "category": "Gerbera",
+    "images": [
+      "https://images.unsplash.com/photo-1508747703725-719777637510?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 65,
+    "rating": 4.3,
+    "numReviews": 14,
+    "tags": ["gerbera", "yellow", "happy"],
+    "color": "Yellow",
+    "occasion": "Get Well Soon",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T09:20:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T09:25:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ec9"
+    },
+    "name": "Pink Rose Heart Arrangement",
+    "description": "Heart-shaped arrangement crafted with fresh pink roses.",
+    "price": 1299,
+    "discountPrice": 1149,
+    "category": "Rose",
+    "images": [
+      "https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 25,
+    "rating": 4.9,
+    "numReviews": 39,
+    "tags": ["rose", "heart", "romantic"],
+    "color": "Pink",
+    "occasion": "Valentine",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-05-27T09:30:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-05-27T09:35:00.000Z"
+    },
+    "__v": 0
+  }
+]

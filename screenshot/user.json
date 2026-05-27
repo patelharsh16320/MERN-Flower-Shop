@@ -1,0 +1,137 @@
+[
+  {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "123456",
+    "phone": "9876543210",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Jane Smith",
+    "email": "jane@example.com",
+    "password": "123456",
+    "phone": "9876543211",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Michael Johnson",
+    "email": "michael@example.com",
+    "password": "123456",
+    "phone": "9876543212",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Emily Davis",
+    "email": "emily@example.com",
+    "password": "123456",
+    "phone": "9876543213",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Chris Brown",
+    "email": "chris@example.com",
+    "password": "123456",
+    "phone": "9876543214",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Sophia Wilson",
+    "email": "sophia@example.com",
+    "password": "123456",
+    "phone": "9876543215",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Daniel Taylor",
+    "email": "daniel@example.com",
+    "password": "123456",
+    "phone": "9876543216",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Olivia Anderson",
+    "email": "olivia@example.com",
+    "password": "123456",
+    "phone": "9876543217",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Matthew Thomas",
+    "email": "matthew@example.com",
+    "password": "123456",
+    "phone": "9876543218",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Ava Martinez",
+    "email": "ava@example.com",
+    "password": "123456",
+    "phone": "9876543219",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "David Lee",
+    "email": "david@example.com",
+    "password": "123456",
+    "phone": "9876543220",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Emma White",
+    "email": "emma@example.com",
+    "password": "123456",
+    "phone": "9876543221",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "James Harris",
+    "email": "james@example.com",
+    "password": "123456",
+    "phone": "9876543222",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Mia Clark",
+    "email": "mia@example.com",
+    "password": "123456",
+    "phone": "9876543223",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  },
+  {
+    "name": "Ethan Lewis",
+    "email": "ethan@example.com",
+    "password": "123456",
+    "phone": "9876543224",
+    "avatar": "",
+    "role": "user",
+    "isActive": true
+  }
+]

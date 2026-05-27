@@ -52,12 +52,6 @@ export default function Login() {
         <div className="auth-footer">
           <p>Don't have an account? <Link to="/register">Create one →</Link></p>
         </div>
-
-        <div className="demo-credentials">
-          <p><strong>Demo Accounts:</strong></p>
-          <p>User: user@flowershop.com / user123</p>
-          <p>Admin: admin@flowershop.com / admin123</p>
-        </div>
       </div>
     </div>
   );
