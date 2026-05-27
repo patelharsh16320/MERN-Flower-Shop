@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../utils/api';
 import toast from 'react-hot-toast';
-import './Profile.css';
+import './css/Profile.css';
 
 export default function Profile() {
   const { user, updateUser } = useAuth();

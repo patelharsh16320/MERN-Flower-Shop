@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../utils/api';
 import ProductCard from '../components/common/ProductCard';
-import './Home.css';
+import './css/Home.css';
 
 const CATEGORIES = [
   { name: 'Rose', emoji: '🌹', color: '#ff6b8a' },

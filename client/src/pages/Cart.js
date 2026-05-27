@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
-import './Cart.css';
+import './css/Cart.css';
 
 export default function Cart() {
   const { cart, cartTotal, updateItem, removeItem, clearCart } = useCart();

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../utils/api';
-import './Orders.css';
+import './css/Orders.css';
 
 const STATUS_BADGE = {
   pending: 'badge-warning',

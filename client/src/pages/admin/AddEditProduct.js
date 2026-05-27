@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../../utils/api';
 import toast from 'react-hot-toast';
-import './AddEditProduct.css';
+import './css/AddEditProduct.css';
 
 const CATEGORIES = ['Rose', 'Tulip', 'Lily', 'Sunflower', 'Orchid', 'Daisy', 'Carnation', 'Marigold', 'Lavender', 'Bouquet', 'Exotic', 'Seasonal'];
 const OCCASIONS = ['Birthday', 'Wedding', 'Anniversary', 'Valentine', 'Funeral', 'Graduation', 'General'];

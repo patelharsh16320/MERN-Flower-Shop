@@ -4,7 +4,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import api from '../utils/api';
 import toast from 'react-hot-toast';
-import './Checkout.css';
+import './css/Checkout.css';
 
 export default function Checkout() {
   const { cart, cartTotal } = useCart();

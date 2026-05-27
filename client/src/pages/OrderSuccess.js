@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api from '../utils/api';
-import './OrderSuccess.css';
+import './css/OrderSuccess.css';
 
 export default function OrderSuccess() {
   const { id } = useParams();

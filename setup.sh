@@ -24,3 +24,8 @@ echo "  Admin: admin@flowershop.com / admin123"
 echo "  User:  user@flowershop.com  / user123"
 echo ""
 echo "To seed demo data: cd server && node seed.js"
+
+
+
+Reaming:
+#! - Forgot password 

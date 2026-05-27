@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../utils/api';
 import toast from 'react-hot-toast';
-import './AdminTable.css';
+import './css/AdminTable.css';
 
 export default function AdminProducts() {
   const [products, setProducts] = useState([]);

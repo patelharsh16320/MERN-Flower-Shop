@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
-import './ProductDetail.css';
+import './css/ProductDetail.css';
 
 export default function ProductDetail() {
   const { id } = useParams();

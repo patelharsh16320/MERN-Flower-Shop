@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useWishlist } from '../../context/WishlistContext';
 import { useCart } from '../../context/CartContext';
-import './Wishlist.css';
+import './css/Wishlist.css';
 
 export default function Wishlist() {
   const { wishlist, toggleWishlist } = useWishlist();
