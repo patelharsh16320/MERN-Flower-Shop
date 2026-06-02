@@ -28,5 +28,3 @@ echo "To seed demo data: cd server && node seed.js"
 
 
 Reaming:
-#! - Review functionality not working - not check yet
-
