@@ -4,7 +4,7 @@ import './Footer.css';
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer p-2">
       <div className="container footer-inner">
         <div className="footer-brand">
           <div className="footer-logo">🌸 Flower Shop</div>

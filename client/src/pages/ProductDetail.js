@@ -20,6 +20,7 @@ export default function ProductDetail() {
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: '' });
   const [submitting, setSubmitting] = useState(false);
   const inWishlist = product ? isInWishlist(product._id) : false;
+  const myReview = user ? reviews.find(r => r.user?._id === user._id) : null;
 
   useEffect(() => {
     const fetchAll = async () => {
@@ -41,18 +42,47 @@ export default function ProductDetail() {
 
   const submitReview = async () => {
     if (!user) { toast.error('Please login to review'); return; }
+    if (!reviewForm.comment.trim()) { toast.error('Please enter a review comment'); return; }
     setSubmitting(true);
     try {
       const { data } = await api.post('/reviews', { productId: id, ...reviewForm });
-      setReviews(prev => [data.review, ...prev]);
+      setReviews(prev => {
+        const existingIdx = prev.findIndex(r => r.user?._id === data.review.user?._id);
+        if (existingIdx > -1) {
+          const next = [...prev];
+          next[existingIdx] = data.review;
+          return next;
+        }
+        return [data.review, ...prev];
+      });
       setReviewForm({ rating: 5, comment: '' });
-      toast.success('Review submitted!');
+      const msg = data.message || 'Review submitted';
+      toast.success(msg);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to submit review');
     } finally {
       setSubmitting(false);
     }
   };
+
+  const deleteMyReview = async () => {
+    if (!myReview) return;
+    if (!window.confirm('Delete your review?')) return;
+
+    try {
+      await api.delete(`/reviews/${myReview._id}`);
+      setReviews(prev => prev.filter(r => r._id !== myReview._id));
+      toast.success('Review deleted');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to delete review');
+    }
+  };
+
+  useEffect(() => {
+    if (myReview) {
+      setReviewForm({ rating: myReview.rating, comment: myReview.comment || '' });
+    }
+  }, [myReview]);
 
   if (loading) return <div className="spinner" style={{ marginTop: 80 }} />;
   if (!product) return <div className="empty-state"><h3>Product not found</h3><Link to="/shop" className="btn btn-primary">Back to Shop</Link></div>;
@@ -138,16 +168,23 @@ export default function ProductDetail() {
 
           {user && (
             <div className="review-form">
-              <h4>Write a Review</h4>
+              <h4>{myReview ? 'Update Your Review' : 'Write a Review'}</h4>
               <div className="star-picker">
                 {[1,2,3,4,5].map(s => (
                   <button key={s} className={`star-btn ${reviewForm.rating >= s ? 'filled' : ''}`} onClick={() => setReviewForm(f => ({ ...f, rating: s }))}>★</button>
                 ))}
               </div>
               <textarea className="form-input" rows={3} placeholder="Share your experience..." value={reviewForm.comment} onChange={e => setReviewForm(f => ({ ...f, comment: e.target.value }))} />
-              <button className="btn btn-primary" onClick={submitReview} disabled={submitting}>
-                {submitting ? 'Submitting...' : 'Submit Review'}
-              </button>
+              <div style={{ display: 'flex', gap: 10 }}>
+                <button className="btn btn-primary" onClick={submitReview} disabled={submitting}>
+                  {submitting ? 'Submitting...' : myReview ? 'Update Review' : 'Submit Review'}
+                </button>
+                {myReview && (
+                  <button className="btn btn-danger" onClick={deleteMyReview}>
+                    Delete
+                  </button>
+                )}
+              </div>
             </div>
           )}
 

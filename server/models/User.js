@@ -18,6 +18,8 @@ const userSchema = new mongoose.Schema({
   avatar: { type: String, default: '' },
   role: { type: String, enum: ['user', 'admin'], default: 'user' },
   addresses: [addressSchema],
+  resetPasswordToken: { type: String, default: '' },
+  resetPasswordExpire: { type: Date },
   isActive: { type: Boolean, default: true },
   createdAt: { type: Date, default: Date.now }
 }, { timestamps: true });

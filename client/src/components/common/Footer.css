@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1.5fr;
   gap: 40px;
-  padding: 48px 0;
+  padding: 48px 20px;
 }
 
 .footer-logo {

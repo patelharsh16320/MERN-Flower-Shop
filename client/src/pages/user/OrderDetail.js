@@ -11,17 +11,27 @@ export default function OrderDetail() {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [cancelling, setCancelling] = useState(false);
+  const [cancelReason, setCancelReason] = useState('');
 
   useEffect(() => {
     api.get(`/orders/${id}`).then(({ data }) => setOrder(data.order)).catch(console.error).finally(() => setLoading(false));
   }, [id]);
 
   const cancelOrder = async () => {
+    const reason = window.prompt('Please enter cancellation reason (minimum 5 characters):', cancelReason);
+    if (reason === null) return;
+    if (reason.trim().length < 5) {
+      toast.error('Please enter at least 5 characters');
+      return;
+    }
+
     if (!window.confirm('Cancel this order?')) return;
+
     setCancelling(true);
     try {
-      const { data } = await api.put(`/orders/${id}/cancel`);
+      const { data } = await api.put(`/orders/${id}/cancel`, { reason: reason.trim() });
       setOrder(data.order);
+      setCancelReason(reason.trim());
       toast.success('Order cancelled');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to cancel');
@@ -70,6 +80,13 @@ export default function OrderDetail() {
                     {i < STATUS_STEPS.length - 1 && <div className={`track-line ${i < currentStep ? 'done' : ''}`} />}
                   </React.Fragment>
                 ))}
+              </div>
+            )}
+
+            {order.orderStatus === 'cancelled' && (
+              <div style={{ marginTop: 16, padding: 12, border: '1px solid var(--border)', borderRadius: 'var(--radius)', background: '#fff5f5' }}>
+                <div style={{ fontWeight: 600, marginBottom: 6 }}>Cancellation Reason</div>
+                <div style={{ color: 'var(--text-light)', fontSize: 14 }}>{order.cancellationReason || 'No reason provided'}</div>
               </div>
             )}
           </div>

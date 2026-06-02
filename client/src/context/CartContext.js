@@ -60,7 +60,7 @@ export const CartProvider = ({ children }) => {
   const clearCart = async () => {
     try {
       await api.delete('/cart/clear');
-      setCart(prev => ({ ...prev, items: [] }));
+      setCart(prev => (prev ? { ...prev, items: [] } : { items: [] }));
     } catch (err) {
       console.error(err);
     }

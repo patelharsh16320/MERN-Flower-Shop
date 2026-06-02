@@ -18,6 +18,8 @@ import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 // User pages
 import Profile from './pages/user/Profile';
@@ -62,6 +64,8 @@ function AppRoutes() {
       <Route path="/cart" element={<UserLayout><Cart /></UserLayout>} />
       <Route path="/login" element={<UserLayout><Login /></UserLayout>} />
       <Route path="/register" element={<UserLayout><Register /></UserLayout>} />
+      <Route path="/forgot-password" element={<UserLayout><ForgotPassword /></UserLayout>} />
+      <Route path="/reset-password/:token" element={<UserLayout><ResetPassword /></UserLayout>} />
 
       <Route path="/checkout" element={<ProtectedRoute><UserLayout><Checkout /></UserLayout></ProtectedRoute>} />
       <Route path="/order-success/:id" element={<ProtectedRoute><UserLayout><OrderSuccess /></UserLayout></ProtectedRoute>} />

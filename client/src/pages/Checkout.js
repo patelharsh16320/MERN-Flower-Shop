@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 import './css/Checkout.css';
 
 export default function Checkout() {
-  const { cart, cartTotal } = useCart();
+  const { cart, cartTotal, clearCart } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -49,6 +49,7 @@ export default function Checkout() {
         paymentMethod,
         notes,
       });
+      await clearCart();
       toast.success('Order placed successfully! 🌸');
       navigate(`/order-success/${data.order._id}`);
     } catch (err) {

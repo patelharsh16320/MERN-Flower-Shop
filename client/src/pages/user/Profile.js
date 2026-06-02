@@ -67,6 +67,16 @@ export default function Profile() {
     }
   };
 
+  const makeDefaultAddress = async (id) => {
+    try {
+      const { data } = await api.patch(`/users/addresses/${id}/default`);
+      updateUser({ ...user, addresses: data.addresses });
+      toast.success('Default address updated');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to update default address');
+    }
+  };
+
   const TABS = [
     { id: 'profile', label: '👤 Profile', },
     { id: 'password', label: '🔒 Password', },
@@ -152,7 +162,14 @@ export default function Profile() {
                         <p>{addr.country}</p>
                         {addr.isDefault && <span className="badge badge-primary">Default</span>}
                       </div>
-                      <button className="btn btn-danger btn-sm" onClick={() => deleteAddress(addr._id)}>Delete</button>
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        {!addr.isDefault && (
+                          <button className="btn btn-outline btn-sm" onClick={() => makeDefaultAddress(addr._id)}>
+                            Make Default
+                          </button>
+                        )}
+                        <button className="btn btn-danger btn-sm" onClick={() => deleteAddress(addr._id)}>Delete</button>
+                      </div>
                     </div>
                   ))}
                 </div>

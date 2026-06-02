@@ -28,4 +28,5 @@ echo "To seed demo data: cd server && node seed.js"
 
 
 Reaming:
-#! - Forgot password 
+#! - Review functionality not working - not check yet
+

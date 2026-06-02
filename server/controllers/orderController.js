@@ -73,17 +73,23 @@ exports.getOrder = async (req, res) => {
 
 exports.cancelOrder = async (req, res) => {
   try {
+    const { reason } = req.body;
     const order = await Order.findById(req.params.id);
     if (!order) return res.status(404).json({ success: false, message: 'Order not found' });
     if (order.user.toString() !== req.user._id.toString()) return res.status(403).json({ success: false, message: 'Not authorized' });
     if (['shipped', 'delivered'].includes(order.orderStatus)) {
       return res.status(400).json({ success: false, message: 'Cannot cancel this order' });
     }
+    if (!reason || reason.trim().length < 5) {
+      return res.status(400).json({ success: false, message: 'Please provide a cancellation reason (min 5 chars)' });
+    }
     // Restore stock
     for (const item of order.orderItems) {
       await Product.findByIdAndUpdate(item.product, { $inc: { stock: item.quantity } });
     }
     order.orderStatus = 'cancelled';
+    order.cancellationReason = reason.trim();
+    order.cancelledAt = new Date();
     await order.save();
     res.json({ success: true, order });
   } catch (err) {

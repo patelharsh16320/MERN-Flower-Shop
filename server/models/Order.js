@@ -30,6 +30,8 @@ const orderSchema = new mongoose.Schema({
     default: 'pending'
   },
   deliveredAt: Date,
+  cancelledAt: Date,
+  cancellationReason: { type: String, default: '' },
   notes: { type: String, default: '' },
   trackingNumber: { type: String, default: '' }
 }, { timestamps: true });
