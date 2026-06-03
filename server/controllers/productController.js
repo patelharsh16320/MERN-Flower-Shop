@@ -32,8 +32,12 @@ exports.getProducts = async (req, res) => {
 
 exports.getProduct = async (req, res) => {
   try {
-    const product = await Product.findById(req.params.id);
-    if (!product || !product.isActive) return res.status(404).json({ success: false, message: 'Product not found' });
+    const param = req.params.slug;
+    const isObjectId = /^[a-f\d]{24}$/i.test(param);
+    const product = isObjectId
+      ? await Product.findOne({ _id: param, isActive: true })
+      : await Product.findOne({ slug: param, isActive: true });
+    if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
     res.json({ success: true, product });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -51,8 +55,10 @@ exports.createProduct = async (req, res) => {
 
 exports.updateProduct = async (req, res) => {
   try {
-    const product = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    const product = await Product.findById(req.params.id);
     if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
+    Object.assign(product, req.body);
+    await product.save(); // triggers pre-save to regenerate slug if name changed
     res.json({ success: true, product });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

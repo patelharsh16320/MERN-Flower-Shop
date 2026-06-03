@@ -66,6 +66,36 @@ export const CartProvider = ({ children }) => {
     }
   };
 
+  const saveForLater = async (productId) => {
+    try {
+      const { data } = await api.post('/cart/save-for-later', { productId });
+      setCart(data.cart);
+      toast.success('Saved for later');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to save for later');
+    }
+  };
+
+  const moveToCart = async (productId) => {
+    try {
+      const { data } = await api.post('/cart/move-to-cart', { productId });
+      setCart(data.cart);
+      toast.success('Moved to cart');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to move to cart');
+    }
+  };
+
+  const removeSavedItem = async (productId) => {
+    try {
+      const { data } = await api.delete(`/cart/saved/${productId}`);
+      setCart(data.cart);
+      toast.success('Removed saved item');
+    } catch (err) {
+      toast.error('Failed to remove saved item');
+    }
+  };
+
   const cartCount = cart?.items?.reduce((sum, item) => sum + item.quantity, 0) || 0;
   const cartTotal = cart?.items?.reduce((sum, item) => {
     const price = item.product?.discountPrice || item.product?.price || 0;
@@ -73,7 +103,7 @@ export const CartProvider = ({ children }) => {
   }, 0) || 0;
 
   return (
-    <CartContext.Provider value={{ cart, cartCount, cartTotal, loading, addToCart, updateItem, removeItem, clearCart, fetchCart }}>
+    <CartContext.Provider value={{ cart, cartCount, cartTotal, loading, addToCart, updateItem, removeItem, clearCart, fetchCart, saveForLater, moveToCart, removeSavedItem }}>
       {children}
     </CartContext.Provider>
   );

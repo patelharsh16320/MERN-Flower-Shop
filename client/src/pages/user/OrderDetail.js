@@ -83,6 +83,12 @@ export default function OrderDetail() {
               </div>
             )}
 
+            {order.trackingNumber && order.orderStatus !== 'cancelled' && (
+              <div style={{ marginTop: 14, fontSize: 14 }}>
+                <strong>Tracking Number:</strong> {order.trackingNumber}
+              </div>
+            )}
+
             {order.orderStatus === 'cancelled' && (
               <div style={{ marginTop: 16, padding: 12, border: '1px solid var(--border)', borderRadius: 'var(--radius)', background: '#fff5f5' }}>
                 <div style={{ fontWeight: 600, marginBottom: 6 }}>Cancellation Reason</div>
@@ -127,6 +133,12 @@ export default function OrderDetail() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-light)' }}><span>Items</span><span>₹{order.itemsPrice}</span></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-light)' }}><span>Shipping</span><span>₹{order.shippingPrice}</span></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-light)' }}><span>Tax</span><span>₹{order.taxPrice}</span></div>
+                {order.discountAmount > 0 && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--success)' }}>
+                    <span>Coupon {order.couponCode ? `(${order.couponCode})` : ''}</span>
+                    <span>-₹{order.discountAmount}</span>
+                  </div>
+                )}
                 <div style={{ height: 1, background: 'var(--border)', margin: '4px 0' }} />
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 16 }}><span>Total</span><span style={{ color: 'var(--primary-dark)' }}>₹{order.totalPrice}</span></div>
                 <div style={{ marginTop: 4, color: 'var(--text-muted)' }}>via {order.paymentMethod}</div>

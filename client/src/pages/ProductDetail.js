@@ -6,9 +6,10 @@ import { useWishlist } from '../context/WishlistContext';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import './css/ProductDetail.css';
+import ProductCard from '../components/common/ProductCard';
 
 export default function ProductDetail() {
-  const { id } = useParams();
+  const { slug } = useParams();
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { user } = useAuth();
@@ -19,18 +20,32 @@ export default function ProductDetail() {
   const [activeImg, setActiveImg] = useState(0);
   const [reviewForm, setReviewForm] = useState({ rating: 5, comment: '' });
   const [submitting, setSubmitting] = useState(false);
+  const [relatedProducts, setRelatedProducts] = useState([]);
   const inWishlist = product ? isInWishlist(product._id) : false;
   const myReview = user ? reviews.find(r => r.user?._id === user._id) : null;
 
   useEffect(() => {
+    setLoading(true);
+    setProduct(null);
+    setReviews([]);
+    setRelatedProducts([]);
     const fetchAll = async () => {
       try {
-        const [pRes, rRes] = await Promise.all([
-          api.get(`/products/${id}`),
-          api.get(`/reviews/product/${id}`)
+        const { data: pData } = await api.get(`/products/${slug}`);
+        const productData = pData.product;
+        setProduct(productData);
+
+        const [rRes, relatedRes] = await Promise.all([
+          api.get(`/reviews/product/${productData._id}`),
+          productData.category
+            ? api.get('/products', { params: { category: productData.category, limit: 8 } })
+            : Promise.resolve({ data: { products: [] } }),
         ]);
-        setProduct(pRes.data.product);
+
         setReviews(rRes.data.reviews);
+        setRelatedProducts(
+          (relatedRes.data.products || []).filter((item) => item._id !== productData._id).slice(0, 4)
+        );
       } catch (err) {
         console.error(err);
       } finally {
@@ -38,14 +53,14 @@ export default function ProductDetail() {
       }
     };
     fetchAll();
-  }, [id]);
+  }, [slug]);
 
   const submitReview = async () => {
     if (!user) { toast.error('Please login to review'); return; }
     if (!reviewForm.comment.trim()) { toast.error('Please enter a review comment'); return; }
     setSubmitting(true);
     try {
-      const { data } = await api.post('/reviews', { productId: id, ...reviewForm });
+      const { data } = await api.post('/reviews', { productId: product._id, ...reviewForm });
       setReviews(prev => {
         const existingIdx = prev.findIndex(r => r.user?._id === data.review.user?._id);
         if (existingIdx > -1) {
@@ -212,6 +227,17 @@ export default function ProductDetail() {
             </div>
           )}
         </div>
+
+        {relatedProducts.length > 0 && (
+          <div style={{ marginTop: 36 }}>
+            <h2 className="section-title">Related Products</h2>
+            <div className="product-grid">
+              {relatedProducts.map((item) => (
+                <ProductCard key={item._id} product={item} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

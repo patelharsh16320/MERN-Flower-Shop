@@ -23,6 +23,8 @@ const orderSchema = new mongoose.Schema({
   itemsPrice: { type: Number, required: true },
   shippingPrice: { type: Number, required: true, default: 0 },
   taxPrice: { type: Number, required: true, default: 0 },
+  discountAmount: { type: Number, required: true, default: 0 },
+  couponCode: { type: String, default: '' },
   totalPrice: { type: Number, required: true },
   orderStatus: {
     type: String,

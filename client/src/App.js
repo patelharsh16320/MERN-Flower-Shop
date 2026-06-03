@@ -34,6 +34,8 @@ import AdminProducts from './pages/admin/Products';
 import AdminOrders from './pages/admin/Orders';
 import AdminUsers from './pages/admin/Users';
 import AddEditProduct from './pages/admin/AddEditProduct';
+import AdminCoupons from './pages/admin/Coupons';
+import AdminReviews from './pages/admin/Reviews';
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -60,7 +62,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<UserLayout><Home /></UserLayout>} />
       <Route path="/shop" element={<UserLayout><Shop /></UserLayout>} />
-      <Route path="/product/:id" element={<UserLayout><ProductDetail /></UserLayout>} />
+      <Route path="/product/:slug" element={<UserLayout><ProductDetail /></UserLayout>} />
       <Route path="/cart" element={<UserLayout><Cart /></UserLayout>} />
       <Route path="/login" element={<UserLayout><Login /></UserLayout>} />
       <Route path="/register" element={<UserLayout><Register /></UserLayout>} />
@@ -82,6 +84,8 @@ function AppRoutes() {
         <Route path="products/edit/:id" element={<AddEditProduct />} />
         <Route path="orders" element={<AdminOrders />} />
         <Route path="users" element={<AdminUsers />} />
+        <Route path="reviews" element={<AdminReviews />} />
+        <Route path="coupons" element={<AdminCoupons />} />
       </Route>
     </Routes>
   );

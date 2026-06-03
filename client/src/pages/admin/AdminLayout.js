@@ -8,6 +8,8 @@ const NAV_ITEMS = [
   { path: '/admin/products', label: 'Products', icon: '🌸' },
   { path: '/admin/orders', label: 'Orders', icon: '📦' },
   { path: '/admin/users', label: 'Users', icon: '👥' },
+  { path: '/admin/reviews', label: 'Comments', icon: '💬' },
+  { path: '/admin/coupons', label: 'Coupons', icon: '🏷️' },
 ];
 
 export default function AdminLayout() {

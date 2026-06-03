@@ -5,15 +5,16 @@ import { useAuth } from '../context/AuthContext';
 import './css/Cart.css';
 
 export default function Cart() {
-  const { cart, cartTotal, updateItem, removeItem, clearCart } = useCart();
+  const { cart, cartTotal, updateItem, removeItem, clearCart, saveForLater, moveToCart, removeSavedItem } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   const items = cart?.items || [];
+  const savedItems = cart?.savedItems || [];
   const shipping = cartTotal > 500 ? 0 : 50;
   const tax = Math.round(cartTotal * 0.05);
   const total = cartTotal + shipping + tax;
 
-  if (items.length === 0) {
+  if (items.length === 0 && savedItems.length === 0) {
     return (
       <div className="page">
         <div className="container">
@@ -51,11 +52,7 @@ export default function Cart() {
                     onError={e => { e.target.src = 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=100'; }}
                   />
                   <div className="cart-item-info">
-                    <Link to={`/product/${product._id}`} className="cart-item-name">{product.name}</Link>
-                    <span className="cart-item-category">{product.category}</span>
-                    <div className="cart-item-price">₹{price} each</div>
-                  </div>
-                  <div className="cart-item-qty">
+                    <Link to={`/product/${product.slug || product._id}`} className="cart-item-name">{product.name}</Link>
                     <div className="qty-control">
                       <button onClick={() => updateItem(item._id, item.quantity - 1)}>−</button>
                       <span>{item.quantity}</span>
@@ -63,10 +60,43 @@ export default function Cart() {
                     </div>
                   </div>
                   <div className="cart-item-subtotal">₹{price * item.quantity}</div>
+                  <button className="btn btn-outline btn-sm" onClick={() => saveForLater(product._id)} title="Save for later">Save</button>
                   <button className="cart-remove-btn" onClick={() => removeItem(product._id)} title="Remove">✕</button>
                 </div>
               );
             })}
+
+            {savedItems.length > 0 && (
+              <div className="card" style={{ padding: 20, marginTop: 20 }}>
+                <h3 style={{ marginBottom: 12 }}>Saved For Later</h3>
+                {savedItems.map((item) => {
+                  const product = item.product;
+                  if (!product) return null;
+                  const price = product.discountPrice > 0 ? product.discountPrice : product.price;
+                  return (
+                    <div key={item._id} className="cart-item" style={{ marginBottom: 10 }}>
+                      <img
+                        src={product.images?.[0] || 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=100'}
+                        alt={product.name}
+                        className="cart-item-img"
+                        onError={e => { e.target.src = 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=100'; }}
+                      />
+                      <div className="cart-item-info">
+                        <Link to={`/product/${product.slug || product._id}`} className="cart-item-name">{product.name}</Link>
+                        <span className="cart-item-category">{product.category}</span>
+                        <div className="cart-item-price">₹{price} each</div>
+                      </div>
+                      <div className="cart-item-qty">
+                        <span style={{ color: 'var(--text-muted)', fontSize: 13 }}>Qty: {item.quantity}</span>
+                      </div>
+                      <div className="cart-item-subtotal">₹{price * item.quantity}</div>
+                      <button className="btn btn-primary btn-sm" onClick={() => moveToCart(product._id)}>Move to Cart</button>
+                      <button className="cart-remove-btn" onClick={() => removeSavedItem(product._id)} title="Remove">✕</button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="cart-summary">

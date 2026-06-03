@@ -1,7 +1,16 @@
 const mongoose = require('mongoose');
 
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-');
+
 const productSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
+  slug: { type: String, unique: true, sparse: true },
   description: { type: String, required: true },
   price: { type: Number, required: true, min: 0 },
   discountPrice: { type: Number, default: 0 },
@@ -26,5 +35,17 @@ const productSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 productSchema.index({ name: 'text', description: 'text', tags: 'text' });
+
+productSchema.pre('save', async function (next) {
+  if (!this.isModified('name') && this.slug) return next();
+  let base = slugify(this.name);
+  let slug = base;
+  let i = 1;
+  while (await this.constructor.exists({ slug, _id: { $ne: this._id } })) {
+    slug = `${base}-${i++}`;
+  }
+  this.slug = slug;
+  next();
+});
 
 module.exports = mongoose.model('Product', productSchema);

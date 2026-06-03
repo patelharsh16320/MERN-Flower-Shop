@@ -1,10 +1,15 @@
 const Order = require('../models/Order');
 const Cart = require('../models/Cart');
 const Product = require('../models/Product');
+const {
+  findValidCouponByCode,
+  incrementCouponUsage,
+  decrementCouponUsage,
+} = require('./couponController');
 
 exports.createOrder = async (req, res) => {
   try {
-    const { orderItems, shippingAddress, paymentMethod, notes } = req.body;
+    const { orderItems, shippingAddress, paymentMethod, notes, couponCode } = req.body;
     if (!orderItems || orderItems.length === 0) {
       return res.status(400).json({ success: false, message: 'No order items' });
     }
@@ -22,7 +27,20 @@ exports.createOrder = async (req, res) => {
     }
     const shippingPrice = itemsPrice > 500 ? 0 : 50;
     const taxPrice = Math.round(itemsPrice * 0.05);
-    const totalPrice = itemsPrice + shippingPrice + taxPrice;
+    let discountAmount = 0;
+    let normalizedCouponCode = '';
+
+    if (couponCode) {
+      const couponResult = await findValidCouponByCode(couponCode, itemsPrice);
+      if (!couponResult.valid) {
+        return res.status(400).json({ success: false, message: couponResult.message });
+      }
+
+      discountAmount = couponResult.discountAmount;
+      normalizedCouponCode = couponResult.coupon.code;
+    }
+
+    const totalPrice = Math.max(0, itemsPrice + shippingPrice + taxPrice - discountAmount);
 
     const order = await Order.create({
       user: req.user._id,
@@ -32,9 +50,15 @@ exports.createOrder = async (req, res) => {
       itemsPrice,
       shippingPrice,
       taxPrice,
+      discountAmount,
+      couponCode: normalizedCouponCode,
       totalPrice,
       notes
     });
+
+    if (normalizedCouponCode) {
+      await incrementCouponUsage(normalizedCouponCode);
+    }
 
     // Clear cart
     await Cart.findOneAndUpdate({ user: req.user._id }, { items: [] });
@@ -91,6 +115,11 @@ exports.cancelOrder = async (req, res) => {
     order.cancellationReason = reason.trim();
     order.cancelledAt = new Date();
     await order.save();
+
+    if (order.couponCode) {
+      await decrementCouponUsage(order.couponCode);
+    }
+
     res.json({ success: true, order });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

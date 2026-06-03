@@ -23,11 +23,37 @@ export default function Checkout() {
   });
   const [paymentMethod, setPaymentMethod] = useState('COD');
   const [notes, setNotes] = useState('');
+  const [couponCode, setCouponCode] = useState('');
+  const [couponInfo, setCouponInfo] = useState(null);
+  const [couponLoading, setCouponLoading] = useState(false);
 
   const items = cart?.items || [];
   const shipping = cartTotal > 500 ? 0 : 50;
   const tax = Math.round(cartTotal * 0.05);
-  const total = cartTotal + shipping + tax;
+  const discount = couponInfo?.discountAmount || 0;
+  const total = Math.max(0, cartTotal + shipping + tax - discount);
+
+  const applyCoupon = async () => {
+    if (!couponCode.trim()) {
+      toast.error('Enter a coupon code');
+      return;
+    }
+
+    setCouponLoading(true);
+    try {
+      const { data } = await api.post('/coupons/validate', {
+        code: couponCode,
+        amount: cartTotal,
+      });
+      setCouponInfo(data);
+      toast.success(`Coupon applied! You saved Rs. ${data.discountAmount}`);
+    } catch (err) {
+      setCouponInfo(null);
+      toast.error(err.response?.data?.message || 'Invalid coupon');
+    } finally {
+      setCouponLoading(false);
+    }
+  };
 
   const handlePlaceOrder = async () => {
     if (!address.street || !address.city || !address.state || !address.zipCode) {
@@ -48,6 +74,7 @@ export default function Checkout() {
         shippingAddress: address,
         paymentMethod,
         notes,
+        couponCode: couponInfo?.coupon?.code || '',
       });
       await clearCart();
       toast.success('Order placed successfully! 🌸');
@@ -138,6 +165,20 @@ export default function Checkout() {
                   <label className="form-label">Order Notes (optional)</label>
                   <textarea className="form-input" rows={3} placeholder="Any special instructions..." value={notes} onChange={e => setNotes(e.target.value)} />
                 </div>
+                <div className="form-group">
+                  <label className="form-label">Coupon Code</label>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <input className="form-input" placeholder="Enter coupon code" value={couponCode} onChange={e => setCouponCode(e.target.value.toUpperCase())} />
+                    <button className="btn btn-outline" type="button" onClick={applyCoupon} disabled={couponLoading}>
+                      {couponLoading ? 'Applying...' : 'Apply'}
+                    </button>
+                  </div>
+                  {couponInfo?.coupon?.code && (
+                    <p style={{ marginTop: 8, fontSize: 13, color: 'var(--success)' }}>
+                      Applied {couponInfo.coupon.code}: -Rs. {couponInfo.discountAmount}
+                    </p>
+                  )}
+                </div>
                 <div style={{ display: 'flex', gap: 12 }}>
                   <button className="btn btn-outline" onClick={() => setStep(1)}>← Back</button>
                   <button className="btn btn-primary" onClick={() => setStep(3)}>Review Order →</button>
@@ -196,6 +237,7 @@ export default function Checkout() {
             <div className="summary-row"><span>Subtotal</span><span>₹{cartTotal}</span></div>
             <div className="summary-row"><span>Shipping</span><span>{shipping === 0 ? <span style={{ color: 'var(--success)' }}>FREE</span> : `₹${shipping}`}</span></div>
             <div className="summary-row"><span>Tax (5%)</span><span>₹{tax}</span></div>
+            {discount > 0 && <div className="summary-row"><span>Coupon Discount</span><span style={{ color: 'var(--success)' }}>-₹{discount}</span></div>}
             <div className="summary-divider" />
             <div className="summary-row total-row"><span>Total</span><span>₹{total}</span></div>
           </div>

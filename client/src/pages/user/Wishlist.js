@@ -11,6 +11,11 @@ export default function Wishlist() {
 
   const renderStars = (r) => '★'.repeat(Math.floor(r)) + '☆'.repeat(5 - Math.floor(r));
 
+  const moveToCart = async (productId) => {
+    await addToCart(productId);
+    await toggleWishlist(productId);
+  };
+
   return (
     <div className="page">
       <div className="container">
@@ -31,14 +36,13 @@ export default function Wishlist() {
               return (
                 <div key={product._id} className="wishlist-product-card">
                   <div className="wishlist-img-wrap">
-                    <Link to={`/product/${product._id}`}>
-                      <img src={product.images?.[0] || 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=400'} alt={product.name} onError={e => { e.target.src = 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=400'; }} />
+                    <Link to={`/product/${product.slug || product._id}`}> || 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=400'} alt={product.name} onError={e => { e.target.src = 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=400'; }} />
                     </Link>
                     <button className="remove-wish-btn" onClick={() => toggleWishlist(product._id)} title="Remove from wishlist">❤️</button>
                   </div>
                   <div className="wishlist-info">
                     <span className="product-category">{product.category}</span>
-                    <Link to={`/product/${product._id}`}><h3 className="product-name">{product.name}</h3></Link>
+                    <Link to={`/product/${product.slug || product._id}`}><h3 className="product-name">{product.name}</h3></Link>
                     <div className="product-rating">
                       <span className="stars">{renderStars(product.rating)}</span>
                       <span className="rating-count">({product.numReviews})</span>
@@ -49,10 +53,10 @@ export default function Wishlist() {
                     </div>
                     <button
                       className="btn btn-primary btn-full btn-sm"
-                      onClick={() => addToCart(product._id)}
+                      onClick={() => moveToCart(product._id)}
                       disabled={product.stock === 0}
                     >
-                      {product.stock === 0 ? 'Out of Stock' : '🛒 Add to Cart'}
+                      {product.stock === 0 ? 'Out of Stock' : '🛒 Move to Cart'}
                     </button>
                   </div>
                 </div>

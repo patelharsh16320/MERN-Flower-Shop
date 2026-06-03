@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../../utils/api';
 import toast from 'react-hot-toast';
 import './css/AdminTable.css';
@@ -14,6 +15,7 @@ export default function AdminOrders() {
   const [filterStatus, setFilterStatus] = useState('');
   const [total, setTotal] = useState(0);
   const [expandedOrder, setExpandedOrder] = useState(null);
+  const [trackingByOrder, setTrackingByOrder] = useState({});
 
   const fetchOrders = async () => {
     setLoading(true);
@@ -108,7 +110,15 @@ export default function AdminOrders() {
                                 <h4 style={{ marginBottom: 8, fontSize: 14 }}>Order Items</h4>
                                 {order.orderItems?.map((item, i) => (
                                   <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--border)' }}>
-                                    <span style={{ flex: 1, fontSize: 13 }}>{item.name || item.product?.name}</span>
+                                    <span style={{ flex: 1, fontSize: 13 }}>
+                                      {item.product?._id ? (
+                                        <Link to={`/product/${item.product.slug || item.product._id}`} target="_blank" rel="noreferrer">
+                                          {item.name || item.product?.name}
+                                        </Link>
+                                      ) : (
+                                        item.name || item.product?.name
+                                      )}
+                                    </span>
                                     <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>× {item.quantity}</span>
                                     <span style={{ fontWeight: 600 }}>₹{item.price * item.quantity}</span>
                                   </div>
@@ -120,12 +130,25 @@ export default function AdminOrders() {
                                   {order.shippingAddress?.street}<br />
                                   {order.shippingAddress?.city}, {order.shippingAddress?.state} {order.shippingAddress?.zipCode}
                                 </p>
+                                <div style={{ marginTop: 10 }}>
+                                  <label style={{ fontSize: 12, color: 'var(--text-muted)' }}>Tracking Number</label>
+                                  <input
+                                    className="form-input"
+                                    placeholder="Enter tracking number"
+                                    value={trackingByOrder[order._id] ?? order.trackingNumber ?? ''}
+                                    onChange={(e) => setTrackingByOrder((prev) => ({ ...prev, [order._id]: e.target.value }))}
+                                  />
+                                </div>
                               </div>
                             </div>
                             <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
                               <span style={{ fontSize: 14, fontWeight: 600 }}>Update Status:</span>
                               {STATUSES.map(s => (
-                                <button key={s} className={`btn btn-sm ${order.orderStatus === s ? 'btn-primary' : 'btn-outline'}`} onClick={() => updateStatus(order._id, s)}>
+                                <button
+                                  key={s}
+                                  className={`btn btn-sm ${order.orderStatus === s ? 'btn-primary' : 'btn-outline'}`}
+                                  onClick={() => updateStatus(order._id, s, trackingByOrder[order._id] ?? order.trackingNumber ?? '')}
+                                >
                                   {s}
                                 </button>
                               ))}

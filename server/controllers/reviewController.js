@@ -62,6 +62,37 @@ exports.getProductReviews = async (req, res) => {
   }
 };
 
+exports.getAllReviews = async (req, res) => {
+  try {
+    const { page = 1, limit = 10, search = '' } = req.query;
+    const skip = (Number(page) - 1) * Number(limit);
+
+    const query = search
+      ? {
+          comment: { $regex: search, $options: 'i' },
+        }
+      : {};
+
+    const total = await Review.countDocuments(query);
+    const reviews = await Review.find(query)
+      .populate('user', 'name email')
+      .populate('product', 'name')
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(Number(limit));
+
+    res.json({
+      success: true,
+      reviews,
+      total,
+      pages: Math.ceil(total / Number(limit)),
+      page: Number(page),
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 exports.deleteReview = async (req, res) => {
   try {
     const review = await Review.findById(req.params.id);

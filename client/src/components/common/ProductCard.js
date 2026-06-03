@@ -18,7 +18,7 @@ export default function ProductCard({ product }) {
   return (
     <div className="product-card">
       <div className="product-img-wrap">
-        <Link to={`/product/${product._id}`}>
+        <Link to={`/product/${product.slug || product._id}`}>
           <img
             src={product.images?.[0] || 'https://images.unsplash.com/photo-1490750967868-88df5691cc01?w=400'}
             alt={product.name}
@@ -43,7 +43,7 @@ export default function ProductCard({ product }) {
 
       <div className="product-info">
         <span className="product-category">{product.category}</span>
-        <Link to={`/product/${product._id}`}>
+        <Link to={`/product/${product.slug || product._id}`}>
           <h3 className="product-name">{product.name}</h3>
         </Link>
         <div className="product-rating">

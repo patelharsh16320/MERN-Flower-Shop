@@ -76,7 +76,7 @@ export default function AdminProducts() {
                     <td>
                       <div className="product-cell">
                         <img src={p.images?.[0] || 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=50'} alt={p.name} onError={e => { e.target.src = 'https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?w=50'; }} />
-                        <span>{p.name}</span>
+                        <Link to={`/product/${p.slug || p._id}`} target="_blank" rel="noreferrer">{p.name}</Link>
                       </div>
                     </td>
                     <td><span className="badge badge-primary">{p.category}</span></td>
