@@ -288,5 +288,586 @@
       "$date": "2026-05-27T09:35:00.000Z"
     },
     "__v": 0
+  },
+   {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed0"
+    },
+    "name": "Pink Tulip Tower",
+    "description": "Tall elegant arrangement of fresh pink tulips in a premium cylindrical box, perfect for birthdays.",
+    "price": 899,
+    "discountPrice": 799,
+    "category": "Tulip",
+    "images": [
+      "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 30,
+    "rating": 4.6,
+    "numReviews": 22,
+    "tags": ["tulip", "pink", "birthday"],
+    "color": "Pink",
+    "occasion": "Birthday",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T08:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T08:05:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed1"
+    },
+    "name": "Sunshine Sunflower Bunch",
+    "description": "Bright and cheerful bunch of 10 fresh sunflowers tied with a rustic jute ribbon.",
+    "price": 549,
+    "discountPrice": 0,
+    "category": "Sunflower",
+    "images": [
+      "https://images.unsplash.com/photo-1551214012-84f95e060dee?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1490750967868-88df5691cc01?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 55,
+    "rating": 4.7,
+    "numReviews": 31,
+    "tags": ["sunflower", "cheerful", "bunch"],
+    "color": "Yellow",
+    "occasion": "General",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T08:10:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T08:15:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed2"
+    },
+    "name": "Ivory White Lily Cascade",
+    "description": "Cascading white lilies elegantly wrapped in ivory satin ribbon — a timeless wedding gift.",
+    "price": 1299,
+    "discountPrice": 1099,
+    "category": "Lily",
+    "images": [
+      "https://images.unsplash.com/photo-1503853585905-0b5f5f1e7f0c?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1509587584298-0f3620e1a35f?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 20,
+    "rating": 4.8,
+    "numReviews": 19,
+    "tags": ["lily", "white", "wedding"],
+    "color": "White",
+    "occasion": "Wedding",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T08:20:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T08:25:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed3"
+    },
+    "name": "Crimson Rose Heart",
+    "description": "Heart-shaped arrangement of 30 fresh crimson roses — the ultimate Valentine's Day surprise.",
+    "price": 1799,
+    "discountPrice": 1499,
+    "category": "Rose",
+    "images": [
+      "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 15,
+    "rating": 5.0,
+    "numReviews": 52,
+    "tags": ["rose", "heart", "valentine"],
+    "color": "Red",
+    "occasion": "Valentine",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T08:30:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T08:35:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed4"
+    },
+    "name": "Purple Orchid Elegance",
+    "description": "Exotic purple Phalaenopsis orchids in a sleek black ceramic pot — perfect for corporate gifting.",
+    "price": 1599,
+    "discountPrice": 1399,
+    "category": "Orchid",
+    "images": [
+      "https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1589848315097-ba7b903cc1cc?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 12,
+    "rating": 4.9,
+    "numReviews": 27,
+    "tags": ["orchid", "purple", "corporate"],
+    "color": "Purple",
+    "occasion": "General",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T08:40:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T08:45:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed5"
+    },
+    "name": "Rainbow Daisy Garden Box",
+    "description": "Colourful mix of gerbera daisies in red, orange, yellow and pink packed in a kraft garden box.",
+    "price": 649,
+    "discountPrice": 549,
+    "category": "Daisy",
+    "images": [
+      "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 45,
+    "rating": 4.3,
+    "numReviews": 16,
+    "tags": ["daisy", "rainbow", "colorful"],
+    "color": "Multi-color",
+    "occasion": "Birthday",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T08:50:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T08:55:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed6"
+    },
+    "name": "Lavender Spa Hamper",
+    "description": "Dried lavender bundle paired with lavender essential oil sachet — a relaxing wellness gift.",
+    "price": 999,
+    "discountPrice": 849,
+    "category": "Lavender",
+    "images": [
+      "https://images.unsplash.com/photo-1496062031456-07b8f162a322?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1468327768560-75b778cbb551?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 25,
+    "rating": 4.5,
+    "numReviews": 20,
+    "tags": ["lavender", "dried", "wellness"],
+    "color": "Lavender",
+    "occasion": "Anniversary",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T09:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T09:05:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed7"
+    },
+    "name": "Marigold Garland String",
+    "description": "Traditional 5-metre marigold garland hand-strung daily — freshest for festivals and home pujas.",
+    "price": 199,
+    "discountPrice": 0,
+    "category": "Marigold",
+    "images": [
+      "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1455656678494-4d1b5f3e7ad1?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 100,
+    "rating": 4.4,
+    "numReviews": 38,
+    "tags": ["marigold", "garland", "festival"],
+    "color": "Orange",
+    "occasion": "General",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T09:10:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T09:15:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed8"
+    },
+    "name": "Carnation Sympathy Wreath",
+    "description": "A respectful white and cream carnation wreath to offer condolences with grace.",
+    "price": 1099,
+    "discountPrice": 949,
+    "category": "Carnation",
+    "images": [
+      "https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1508747703725-719777637510?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 18,
+    "rating": 4.2,
+    "numReviews": 8,
+    "tags": ["carnation", "wreath", "sympathy"],
+    "color": "White",
+    "occasion": "Funeral",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T09:20:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T09:25:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ed9"
+    },
+    "name": "Exotic Bird of Paradise",
+    "description": "Striking Strelitzia (Bird of Paradise) stems in a tall vase — bold, tropical, unforgettable.",
+    "price": 1899,
+    "discountPrice": 1649,
+    "category": "Exotic",
+    "images": [
+      "https://images.unsplash.com/photo-1621914291168-fc49dd9f2ff5?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 8,
+    "rating": 4.9,
+    "numReviews": 14,
+    "tags": ["exotic", "tropical", "strelitzia"],
+    "color": "Orange",
+    "occasion": "General",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T09:30:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T09:35:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689eda"
+    },
+    "name": "Graduation Congratulations Bouquet",
+    "description": "Vibrant mix of yellow lilies, white roses and green fillers in a celebratory graduation wrap.",
+    "price": 749,
+    "discountPrice": 649,
+    "category": "Bouquet",
+    "images": [
+      "https://images.unsplash.com/photo-1487530811015-780800e54c42?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 40,
+    "rating": 4.6,
+    "numReviews": 24,
+    "tags": ["graduation", "celebration", "bouquet"],
+    "color": "Yellow",
+    "occasion": "Graduation",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T09:40:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T09:45:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689edb"
+    },
+    "name": "Yellow Tulip Delight",
+    "description": "A cheerful bundle of 15 yellow tulips symbolising friendship and new beginnings.",
+    "price": 699,
+    "discountPrice": 0,
+    "category": "Tulip",
+    "images": [
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1508193638397-1c4234db14d8?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 35,
+    "rating": 4.4,
+    "numReviews": 17,
+    "tags": ["tulip", "yellow", "friendship"],
+    "color": "Yellow",
+    "occasion": "General",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T09:50:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T09:55:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689edc"
+    },
+    "name": "Seasonal Autumn Harvest",
+    "description": "Warm autumn arrangement with chrysanthemums, oak leaves, and rosehips — captures fall in full bloom.",
+    "price": 849,
+    "discountPrice": 749,
+    "category": "Seasonal",
+    "images": [
+      "https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1477414956199-7dafc86a4f8a?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 28,
+    "rating": 4.5,
+    "numReviews": 12,
+    "tags": ["seasonal", "autumn", "warm"],
+    "color": "Orange",
+    "occasion": "General",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T10:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T10:05:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689edd"
+    },
+    "name": "Anniversary Rose & Lily Duo",
+    "description": "Romantic combination of red roses and pink stargazer lilies in a satin-bow gift wrap.",
+    "price": 1349,
+    "discountPrice": 1149,
+    "category": "Bouquet",
+    "images": [
+      "https://images.unsplash.com/photo-1520763185298-1b434c919102?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1496062031456-07b8f162a322?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 22,
+    "rating": 4.8,
+    "numReviews": 33,
+    "tags": ["anniversary", "rose", "lily"],
+    "color": "Red",
+    "occasion": "Anniversary",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T10:10:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T10:15:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ede"
+    },
+    "name": "Exotic Protea Centrepiece",
+    "description": "South African king protea with leucadendron and pincushion florals in a statement arrangement.",
+    "price": 2199,
+    "discountPrice": 1899,
+    "category": "Exotic",
+    "images": [
+      "https://images.unsplash.com/photo-1621914291168-fc49dd9f2ff5?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 6,
+    "rating": 4.9,
+    "numReviews": 9,
+    "tags": ["exotic", "protea", "premium"],
+    "color": "Pink",
+    "occasion": "Wedding",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T10:20:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T10:25:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689edf"
+    },
+    "name": "Pink Carnation Birthday Hamper",
+    "description": "Sweet pink carnations bundled with a greeting card and a small scented candle — ready-to-gift.",
+    "price": 599,
+    "discountPrice": 499,
+    "category": "Carnation",
+    "images": [
+      "https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 48,
+    "rating": 4.3,
+    "numReviews": 21,
+    "tags": ["carnation", "birthday", "hamper"],
+    "color": "Pink",
+    "occasion": "Birthday",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T10:30:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T10:35:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ee0"
+    },
+    "name": "White Rose Bridal Bouquet",
+    "description": "Classic bridal hand-tied bouquet of white garden roses, baby's breath, and dusty miller.",
+    "price": 2499,
+    "discountPrice": 2199,
+    "category": "Rose",
+    "images": [
+      "https://images.unsplash.com/photo-1564640227760-db286729bf83?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1503853585905-0b5f5f1e7f0c?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 10,
+    "rating": 5.0,
+    "numReviews": 41,
+    "tags": ["rose", "bridal", "wedding"],
+    "color": "White",
+    "occasion": "Wedding",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T10:40:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T10:45:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ee1"
+    },
+    "name": "Seasonal Winter Whites",
+    "description": "Cool-toned winter arrangement with white chrysanthemums, silver brunia, and pine cones.",
+    "price": 949,
+    "discountPrice": 0,
+    "category": "Seasonal",
+    "images": [
+      "https://images.unsplash.com/photo-1477414956199-7dafc86a4f8a?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1464375117522-1311d6a5b81f?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 20,
+    "rating": 4.4,
+    "numReviews": 11,
+    "tags": ["seasonal", "winter", "whites"],
+    "color": "White",
+    "occasion": "General",
+    "isFeatured": false,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T10:50:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T10:55:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ee2"
+    },
+    "name": "Sunflower & Rose Summer Mix",
+    "description": "A joyful summer blend of sunflowers and peach roses wrapped in linen — bright and long-lasting.",
+    "price": 849,
+    "discountPrice": 749,
+    "category": "Bouquet",
+    "images": [
+      "https://images.unsplash.com/photo-1551214012-84f95e060dee?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1487530811015-780800e54c42?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 38,
+    "rating": 4.7,
+    "numReviews": 29,
+    "tags": ["sunflower", "rose", "summer"],
+    "color": "Peach",
+    "occasion": "General",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T11:00:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T11:05:00.000Z"
+    },
+    "__v": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a1680945022afec51689ee3"
+    },
+    "name": "Lily & Orchid Luxury Vase",
+    "description": "Premium combination of white lilies and purple orchids arranged in a hand-blown glass vase.",
+    "price": 2099,
+    "discountPrice": 1799,
+    "category": "Lily",
+    "images": [
+      "https://images.unsplash.com/photo-1509587584298-0f3620e1a35f?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?q=80&w=1200&auto=format&fit=crop"
+    ],
+    "stock": 9,
+    "rating": 4.9,
+    "numReviews": 18,
+    "tags": ["lily", "orchid", "luxury"],
+    "color": "White",
+    "occasion": "Anniversary",
+    "isFeatured": true,
+    "isActive": true,
+    "createdAt": {
+      "$date": "2026-06-01T11:10:00.000Z"
+    },
+    "updatedAt": {
+      "$date": "2026-06-01T11:15:00.000Z"
+    },
+    "__v": 0
   }
+
 ]
